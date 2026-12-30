@@ -728,8 +728,6 @@ async def ai_toggle(update, context):
     status_text = "on" if new_status else "off"
     await update.message.reply_text(f"एआई सुविधा अब {status_text} है।")
 
-return False
-
 # ================= MAIN =================
 COMMANDS = [
     ("start", "✨ Main menu", start), ("help", "🆘 Help", help_cmd),
