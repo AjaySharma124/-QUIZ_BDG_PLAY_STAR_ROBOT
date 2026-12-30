@@ -1,5 +1,6 @@
 # QUIZ BDG PLAY STAR ROBOT
 
+[![Deploy](https://www.herokucdn.com/deploy/button.svg)](https://heroku.com/deploy)
 Telegram quiz bot: button menu, AI quizzes, results with rank, stars and referrals,
 daily streak, admin panel with sub-admins, and an e-book shop with manual UPI payment.
 
