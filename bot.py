@@ -717,7 +717,18 @@ async def rmbook(update, ctx):
         await update.message.reply_text("✔️ Removed.")
 
 async def handle_flow(update, ctx):
-    return False
+
+async def ai_toggle(update, context):
+    user_id = str(update.effective_user.id)
+     user = db["users"].setdefault(user_id, {})
+    current_status = user.get("ai_enabled", True)
+    new_status = not current_status
+    user["ai_enabled"] = new_status
+    save()
+    status_text = "on" if new_status else "off"
+    await update.message.reply_text(f"एआई सुविधा अब {status_text} है।")
+
+return False
 
 # ================= MAIN =================
 COMMANDS = [
@@ -745,7 +756,8 @@ async def setup(app):
 def main():
     app = Application.builder().token(TOKEN).post_init(setup).build()
     for name, _, fn in COMMANDS:
-        app.add_handler(CommandHandler(name, fn))
+ app.add_handler(CommandHandler("ai_toggle", ai_toggle)) ```
+app.add_handler(CommandHandler(name, fn))
     app.add_handler(CallbackQueryHandler(on_menu, pattern=r"^m:"))
     app.add_handler(CallbackQueryHandler(on_shop, pattern=r"^s:"))
     app.add_handler(CallbackQueryHandler(on_order, pattern=r"^o:"))
