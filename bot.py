@@ -134,7 +134,7 @@ async def ai_questions(topic, n=10, lang="Hindi"):
               "Return only a JSON list. Each item: q (max 250 chars), o (list of 4 options, "
               "max 90 chars each), a (index 0-3 of the correct option), e (short explanation, max 150 chars). "
               "Original, factual, exactly one correct answer.")
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent?key={GEMINI_KEY}"
+    url = f"https://generativelanguage.googleapis.com/v1alpha/models/{GEMINI_MODEL}:generateContent?key={GEMINI_KEY}"
     body = {"contents": [{"parts": [{"text": prompt}]}],
             "generationConfig": {"responseMimeType": "application/json"}}
     async with aiohttp.ClientSession() as s:
